@@ -1,0 +1,17 @@
+name: Python checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the tracker and run the offline demo
+        run: |
+          python3 -m unittest -v
+          python3 demo.py
+          python3 -m zipfile -t kinshu-gig-finder.zip
