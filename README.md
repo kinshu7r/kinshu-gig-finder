@@ -1,6 +1,31 @@
 # Kinshu Gig Finder
 
-An uploadable Claude skill that searches for freelance opportunities, checks fit, drafts pitches, and applies through a form, email, or WhatsApp when the user authorizes the campaign. The starter profile targets remote real estate video editing work with US and Canadian clients, with an emphasis on Miami and Florida. Other niches can be set from the chat.
+**Find paid editing work, check the original listing and keep a record of every application.**
+
+[Download the Claude skill](kinshu-gig-finder.zip) · [Read the workflow](kinshu-gig-finder/workflow.md) · [Contribute](CONTRIBUTING.md)
+
+A property studio posts the same freelance role in two places. One link carries a tracking tag. Gig Finder recognizes the same source URL and keeps a single draft in SQLite. Listings on different URLs still need human review.
+
+![Offline demo showing two tagged links producing one record, a reservation and a blocked application](demo.gif)
+
+## Try it offline
+
+From the source folder, run these commands with Python 3.10 or later. No external packages or accounts are needed for this demo.
+
+```sh
+python3 demo.py
+python3 -m unittest -v
+```
+
+The demo creates a temporary database, simulates a blocked application, exports one row and removes its temporary files. The tracker never sends messages.
+
+| Mode | What happens |
+| --- | --- |
+| Discover | Verify the listing and draft a response. This is the default. |
+| Apply | Use only the channels, limits and recipients the user authorized. |
+| Track | Record evidence and check unresolved attempts before retrying. |
+
+**Before applying**, replace the [starter profile](kinshu-gig-finder/profile.md) with your own identity, market, portfolio and rates. Keep personal changes outside the public repository.
 
 ## Install
 

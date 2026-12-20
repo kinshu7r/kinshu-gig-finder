@@ -1,4 +1,10 @@
 __pycache__/
-*.sqlite3*
+*.py[cod]
+*.sqlite*
+*.db*
 *.csv
-.env*
+.env
+.env.*
+private/
+.venv/
+.DS_Store
